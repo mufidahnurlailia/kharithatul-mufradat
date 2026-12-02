@@ -135,9 +135,9 @@ export default function IndonesiaMap({
         className="indonesia-map"
       >
         <TileLayer
-          attribution='&copy; OpenStreetMap &copy; CARTO'
-          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-        />
+  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+/>
 
         {PROVINCES.map(province => {
           const rings = shapes[province.id] || [];
