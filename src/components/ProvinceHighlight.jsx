@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 // Kosakata: Arab, latin, arti, ikon, kategori, contoh, terjemahan.
 const W = {
@@ -100,33 +100,174 @@ export function getProvinceInfo(province, base) {
   return { ...base, emoji: h[1], subtitle: `Mengenal ${h[0]}`, intro: h[2], words: [...words, ...base.words.filter(w => !meanings.has(w.arabic))] };
 }
 
+
+// Judul artikel spesifik; foto diambil dari Wikimedia Commons, bukan AI.
+const ARTICLES = {
+  11:["Masjid Raya Baiturrahman","Baiturrahman Grand Mosque"],12:["Danau Toba","Lake Toba"],13:["Rumah gadang","Rumah Gadang"],14:["Sungai Siak","Siak River"],15:["Gunung Kerinci","Mount Kerinci"],16:["Jembatan Ampera","Ampera Bridge"],17:["Rafflesia arnoldii","Rafflesia arnoldii"],18:["Taman Nasional Way Kambas","Way Kambas National Park"],19:["Pantai Tanjung Tinggi","Tanjung Tinggi Beach"],21:["Pulau Bintan","Bintan Island"],31:["Monumen Nasional","National Monument (Indonesia)"],32:["Angklung","Angklung"],33:["Borobudur","Borobudur"],34:["Keraton Ngayogyakarta Hadiningrat","Kraton Ngayogyakarta Hadiningrat"],35:["Gunung Bromo","Mount Bromo"],36:["Suku Badui","Baduy people"],51:["Tanah Lot","Tanah Lot"],52:["Gunung Rinjani","Mount Rinjani"],53:["Komodo","Komodo dragon"],61:["Sungai Kapuas","Kapuas River"],62:["Taman Nasional Tanjung Puting","Tanjung Puting National Park"],63:["Pasar terapung Lok Baintan","Lok Baintan floating market"],64:["Kepulauan Derawan","Derawan Islands"],65:["Kawasan Konservasi Mangrove dan Bekantan","Mangrove and Proboscis Monkey Conservation Area"],71:["Taman Nasional Bunaken","Bunaken National Park"],72:["Kepulauan Togean","Togian Islands"],73:["Pinisi","Pinisi"],74:["Taman Nasional Wakatobi","Wakatobi National Park"],75:["Botubarani","Botubarani"],76:["Sandeq","Sandeq"],81:["Kepulauan Banda","Banda Islands"],82:["Cengkih","Clove"],91:["Danau Sentani","Lake Sentani"],92:["Pegunungan Arfak","Arfak Mountains"],93:["Taman Nasional Wasur","Wasur National Park"],94:["Puncak Jaya","Puncak Jaya"],95:["Lembah Baliem","Baliem Valley"],96:["Kepulauan Raja Ampat","Raja Ampat Islands"]
+};
+// Empat judul berkas telah diperiksa pada halaman Wikimedia Commons.
+const CURATED = {12:"Danau Toba dari Samosir.jpg",35:"Matahari Terbit di Gunung Bromo, Jawa Timur, Indonesia.jpg",51:"TanahLot.jpg",93:"TN Wasur.jpg"};
+const STORIES = {
+  11:"Bayangkan berdiri di halaman masjid dengan kubah yang menjulang. Mari kenali bagian-bagian bangunan ini dalam bahasa Arab sambil mengenal warisan sejarah Aceh.",
+  12:"Bayangkan kamu sedang menatap hamparan air dari tepi Danau Toba. Di tengah danau terdapat Pulau Samosir. Bisakah kamu menyebut danau, pulau, dan air dalam bahasa Arab?",
+  13:"Lihat bentuk atap yang melengkung seperti tanduk. Rumah Gadang mengajak kita mengenal arsitektur Minangkabau melalui kosakata rumah, atap, dan desa.",
+  14:"Ayo bayangkan menyusuri aliran Sungai Siak dengan perahu. Perjalanan ini mengenalkan kosakata tentang sungai, perahu, dan air.",
+  15:"Bayangkan mendaki menuju puncak Gunung Kerinci, melewati pepohonan dan menikmati bentang alam pegunungan. Mari belajar menyebut gunung dan hutan.",
+  16:"Bayangkan melintasi Jembatan Ampera sambil memandang Sungai Musi. Jembatan ini menjadi pintu masuk untuk belajar kosakata tentang kota dan sungai.",
+  17:"Bagaimana rasanya menemukan bunga raksasa saat menjelajahi hutan? Rafflesia mengajak kita mengenal keunikan tumbuhan Indonesia dan kosakata alam.",
+  18:"Mari bertualang mengenal gajah Sumatera di habitatnya. Bayangkan mengamati satwa dari jarak aman sambil mempelajari kata gajah, hutan, dan hewan.",
+  19:"Batu-batu granit besar menghiasi pesisir Belitung. Bayangkan berjalan di tepi laut sambil mencari tiga objek yang bisa kamu sebut dalam bahasa Arab.",
+  21:"Bayangkan menikmati angin laut di Pulau Bintan. Dari pulau hingga pantai, ada banyak benda dan tempat yang bisa menjadi kosakata baru.",
+  31:"Ayo jelajahi salah satu monumen paling dikenal di Jakarta. Bayangkan berjalan di sekitarnya sambil mempelajari kata monumen, kota, dan taman.",
+  32:"Pernah mendengar angklung dimainkan bersama? Bambu dapat menjadi alat musik yang menarik. Mari kenali bahan dan benda yang berkaitan dengan angklung.",
+  33:"Bayangkan mengamati susunan batu di Candi Borobudur. Bangunan bersejarah ini menjadi awal petualangan kosakata tentang candi, batu, dan monumen.",
+  34:"Mari mengenal kehidupan budaya Keraton Yogyakarta. Bayangkan berjalan di lingkungan istana sambil menemukan kosakata tentang istana, kain, dan kota.",
+  35:"Bayangkan menyaksikan matahari terbit dari kawasan Bromo. Bentang pegunungan dan gunung berapi mengajak kita mengenal kosakata alam dalam bahasa Arab.",
+  36:"Mari mengenal tradisi masyarakat Baduy dengan sikap menghormati aturan adat. Bayangkan melihat lingkungan desa dan rumah, lalu pelajari nama-namanya.",
+  51:"Bayangkan suara ombak di pesisir Tanah Lot. Pura yang berdiri di atas batu karang ini mengajak kita mempelajari kata tempat ibadah, laut, dan batu.",
+  52:"Bayangkan perjalanan mendaki Rinjani dan melihat Danau Segara Anak. Tiga kosakata alam akan menemani petualanganmu di Lombok.",
+  53:"Ayo kenali komodo, kadal besar yang hidup di beberapa pulau Nusa Tenggara Timur. Mari belajar menyebut kadal, pulau, dan hewan tanpa mengganggu satwa.",
+  61:"Bayangkan menyusuri Sungai Kapuas dengan perahu. Sungai menjadi bagian dari kehidupan masyarakat, sekaligus tempat belajar kosakata tentang air.",
+  62:"Bayangkan mengamati orangutan dari tempat yang aman di kawasan konservasi. Petualangan ini mengajak kita mengenal hutan, pohon, dan satwa.",
+  63:"Bagaimana rasanya berbelanja dari atas perahu? Pasar terapung memperkenalkan kegiatan jual beli dengan latar sungai dan kosakata yang dekat dengan kehidupan.",
+  64:"Bayangkan menjelajahi laut di Kepulauan Derawan. Mari kenali pulau, ikan, dan terumbu karang sambil mengingat pentingnya menjaga ekosistem laut.",
+  65:"Bayangkan menyusuri kawasan bakau di Tarakan. Pohon-pohon di pesisir mengajak kita mengenal hutan, pohon, dan laut dalam bahasa Arab.",
+  71:"Ayo bayangkan mengamati dunia bawah laut Bunaken. Ikan dan terumbu karang menjadi teman belajar kita sambil mengenal pentingnya menjaga laut.",
+  72:"Mari menjelajahi kepulauan di Teluk Tomini lewat imajinasi. Sebutkan pulau, teluk, dan terumbu karang dalam bahasa Arab.",
+  73:"Bayangkan kapal berlayar di atas laut. Tradisi Pinisi memperkenalkan keterampilan pembuatan kapal dan kosakata transportasi perairan.",
+  74:"Bayangkan melihat ikan berenang di sekitar terumbu karang Wakatobi. Mari kenali kehidupan laut melalui kata-kata bahasa Arab.",
+  75:"Tahukah kamu bahwa hiu paus termasuk ikan, bukan paus? Perairan Botubarani menjadi awal untuk belajar tentang ikan, laut, dan air.",
+  76:"Bayangkan perahu Sandeq melaju dengan bantuan angin. Perahu layar tradisional Mandar mengajak kita mengenal kosakata tentang perairan.",
+  81:"Bayangkan aroma pala dari Kepulauan Banda. Rempah ini punya kaitan dengan sejarah perdagangan; mari belajar kata pala, pulau, dan laut.",
+  82:"Ayo kenali cengkih, rempah yang berkaitan dengan sejarah Ternate. Mulai dari pohon hingga pulau, ada tiga kosakata baru untuk dipelajari.",
+  91:"Bayangkan melihat perahu di Danau Sentani. Bentang air di sekitar Jayapura mengajak kita belajar menyebut danau, air, dan perahu.",
+  92:"Bayangkan mendengarkan suara burung di antara pepohonan Pegunungan Arfak. Mari kenali kata gunung, burung, dan hutan.",
+  93:"Bayangkan menjelajahi lahan basah Merauke dan melihat burung air di antara rawa serta padang savana. Wasur juga menjadi tempat singgah burung migran dari Australia dan Selandia Baru. Yuk, kenali kosakata alam dan satwa sambil belajar menjaga habitatnya!",
+  94:"Bayangkan memandang puncak tinggi di Pegunungan Sudirman. Perjalanan imajinatif ini mengajak kita menyebut gunung, batu, dan lembah.",
+  95:"Bayangkan pemandangan lembah yang dikelilingi pegunungan. Lembah Baliem mengajak kita mengenal bentang alam dan kehidupan masyarakat dengan penuh rasa hormat.",
+  96:"Bayangkan gugusan pulau di tengah laut Raja Ampat. Di bawah permukaan air ada kehidupan laut yang mengagumkan. Mari kenali kata pulau, ikan, dan terumbu karang."
+};
+const cache = new Map();
+const commons = "https://commons.wikimedia.org";
+const wikiLink = title => `https://id.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(" ", "_"))}`;
+function plain(html) {
+  return new DOMParser().parseFromString(html || "", "text/html").body.textContent.trim();
+}
+function safeLink(url, fallback) {
+  try { const u = new URL(url); return u.protocol === "https:" ? u.href : fallback; } catch { return fallback; }
+}
+async function query(base, params, signal) {
+  const url = `${base}/w/api.php?${new URLSearchParams({action:"query",format:"json",formatversion:"2",origin:"*",...params})}`;
+  const res = await fetch(url,{signal,credentials:"omit"});
+  if (!res.ok) throw new Error("Sumber foto tidak tersedia");
+  const data = await res.json();
+  if (data.error) throw new Error(data.error.code);
+  return data.query?.pages || [];
+}
+async function photoByFile(file, signal) {
+  if (!file || /logo|flag|coat of arms|peta |\bmap\b|location map|locator|diagram|\.svg$/i.test(file)) return null;
+  const pages = await query(commons,{titles:`File:${file}`,prop:"imageinfo",iiprop:"url|mime|extmetadata",iiurlwidth:"960",iiextmetadatafilter:"Artist|Attribution|LicenseShortName|LicenseUrl|UsageTerms"},signal);
+  const image = pages[0]?.imageinfo?.[0];
+  if (!image || !["image/jpeg","image/webp"].includes(image.mime)) return null;
+  const meta = image.extmetadata || {};
+  const license = plain(meta.LicenseShortName?.value);
+  if (!/^(CC BY(?:-SA)?(?:\s|$)|CC0|Public domain)/i.test(license)) return null;
+  const author = plain(meta.Attribution?.value || meta.Artist?.value);
+  if (!author && !/CC0|Public domain/i.test(license)) return null;
+  const source = safeLink(image.descriptionurl, `${commons}/wiki/File:${encodeURIComponent(file.replaceAll(" ","_"))}`);
+  const licenseURL = safeLink(meta.LicenseUrl?.value, /^CC0|Public domain/i.test(license) ? "https://commons.wikimedia.org/wiki/Commons:Licensing" : null);
+  if (!licenseURL) return null;
+  const url = safeLink(image.thumburl || image.url, null);
+  if (!url) return null;
+  return {url, source, license, author, licenseURL, file};
+}
+async function loadPhoto(id, signal) {
+  if (cache.has(id)) return cache.get(id);
+  if (CURATED[id]) {
+    try { const photo = await photoByFile(CURATED[id],signal); if (photo) {const curated = {...photo, verified:true};cache.set(id,curated);return curated;} } catch (error) { if(signal.aborted) throw error; }
+  }
+  const titles = ARTICLES[id] || [];
+  for (let i=0;i<titles.length;i++) {
+    try {
+      const pages = await query(`https://${i===0?"id":"en"}.wikipedia.org`, {titles:titles[i],redirects:"1",prop:"pageimages",piprop:"name",pilicense:"free"},signal);
+      const page = pages[0];
+      if (!page || page.missing || !page.pageimage) continue;
+      const photo = await photoByFile(page.pageimage,signal);
+      if (photo) {cache.set(id,photo);return photo;}
+    } catch(error) {if(signal.aborted) throw error;}
+  }
+  return null;
+}
+
 export default function ProvinceHighlight({ province }) {
-  const h = H[province.id];
+  const id = String(province.id);
+  const h = H[id];
+  const [photoState,setPhotoState] = useState({id,status:"loading",photo:null});
+  const [revealed,setRevealed] = useState(false);
+  useEffect(()=>{
+    const controller=new AbortController();
+    let live=true;
+    setRevealed(false);
+    setPhotoState({id,status:"loading",photo:null});
+    const timer=setTimeout(()=>{controller.abort();if(live)setPhotoState({id,status:"unavailable",photo:null});},12000);
+    loadPhoto(id,controller.signal).then(photo=>{
+      if(live && !controller.signal.aborted)setPhotoState({id,status:photo?"ready":"unavailable",photo});
+    }).catch(()=>{if(live && !controller.signal.aborted)setPhotoState({id,status:"unavailable",photo:null});}).finally(()=>clearTimeout(timer));
+    return ()=>{live=false;clearTimeout(timer);controller.abort();};
+  },[id]);
   if (!h) return null;
+  const state=photoState.id===id?photoState:{status:"loading",photo:null};
+  const photo=state.photo;
+  const word=W[h[3]];
+  const article=wikiLink(ARTICLES[id]?.[0]||h[0]);
+  const source=id==="93"?"https://www.indonesia.travel/id/id/destination/maluku-papua/papua-selatan/merauke---wasur-national-park":article;
+  const gallery=`${commons}/w/index.php?search=${encodeURIComponent(h[0])}&title=Special:MediaSearch&type=image`;
   return (
     <>
       <style>{`
-        .ph-card { display:flex; align-items:center; gap:14px; margin:8px 12px 12px; padding:14px; border:1px solid #dce7da; border-radius:12px; background:linear-gradient(125deg,#edf4e9,#fff5e7); color:#244b3b; }
-        .ph-card { animation:ph-enter .48s ease-out both; }
-        .ph-art { flex:0 0 76px; height:76px; display:grid; place-items:center; border-radius:50%; background:#fffefa; font-size:43px; box-shadow:0 4px 12px #244b3b17; }
-        .ph-art span { display:block; animation:ph-float 2.4s ease-in-out infinite; }
-        .ph-copy { min-width:0; }
-        .ph-copy small { color:#9a663b; font-size:10px; font-weight:800; letter-spacing:1px; }
-        .ph-copy h4 { margin:5px 0; font-size:18px; line-height:1.2; }
-        .ph-copy p { margin:0; color:#52695a; font-size:12px; line-height:1.5; }
-        .ph-copy .ph-hint { margin-top:7px; font-weight:700; font-size:10px; }
-        @keyframes ph-enter { from {opacity:0;transform:translateY(10px) scale(.97)} to {opacity:1;transform:translateY(0) scale(1)} }
-        @keyframes ph-float { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-5px)} }
-        @media(prefers-reduced-motion:reduce) { .ph-card,.ph-art span { animation:none; } }
-        @media(max-width:480px) { .ph-art {flex-basis:56px;height:56px;font-size:32px} .ph-copy h4 {font-size:15px} }
+        .ph2{margin:8px 12px 14px;border:1px solid #dce7da;border-radius:18px;overflow:hidden;color:#244b3b;background:#fffefa;box-shadow:0 8px 24px #244b3b13;animation:ph2-enter .55s cubic-bezier(.2,.75,.2,1) both}
+        .ph2-hero{height:clamp(155px,21vw,245px);position:relative;overflow:hidden;background:linear-gradient(135deg,#c5dacd,#e9dfc9);isolation:isolate;display:flex;align-items:flex-end}
+        .ph2-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ph2-photo .9s ease-out both;z-index:-2}
+        .ph2-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,37,29,.93),rgba(12,37,29,.38) 47%,transparent 85%);z-index:-1;pointer-events:none}
+        .ph2-hero .ph2-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:48px;color:#244b3b;z-index:-2}
+        .ph2-loading{position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff45 48%,transparent 70%);animation:ph2-shimmer 1.4s ease-in-out infinite}
+        .ph2-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:5px;align-items:center}
+        .ph2-pill{background:#183b30e8;color:#fff;border:1px solid #ffffff55;font-size:10px;letter-spacing:.65px;font-weight:750;border-radius:99px;padding:6px 10px}
+        .ph2-heading{padding:18px;width:100%;color:white;animation:ph2-up .6s .12s both}
+        .ph2-heading small{color:#f2d7a6;font-size:10px;letter-spacing:1.6px;font-weight:800}
+        .ph2-heading h4{margin:6px 0 0;color:white;font-size:clamp(21px,2.4vw,30px);line-height:1.12;letter-spacing:-.5px}
+        .ph2-credit{padding:6px 14px;font-size:10px;line-height:1.45;color:#59665b;border-bottom:1px solid #edf0e9;overflow-wrap:anywhere}
+        .ph2 a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+        .ph2-body{padding:15px 17px 17px;background:linear-gradient(135deg,#fffefa,#f0f5ed)}
+        .ph2-body p{margin:6px 0 11px;font-size:13px;color:#455e50;line-height:1.6;animation:ph2-up .5s .2s both}
+        .ph2-eyebrow{font-size:10px;letter-spacing:1.5px;color:#95683a;font-weight:800}
+        .ph2-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 13px}
+        .ph2-chip{display:inline-flex;gap:5px;align-items:center;background:#fff;border:1px solid #dce7da;border-radius:99px;padding:5px 9px;font-size:11px;animation:ph2-up .45s both;animation-delay:calc(.25s + var(--i)*.09s)}
+        .ph2-quiz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;background:#e3eee3;border-radius:10px;font-size:12px}
+        .ph2-quiz button{background:#265541;color:#fff;border:0;border-radius:8px;padding:7px 11px;font:inherit;font-weight:700;cursor:pointer}
+        .ph2-answer{color:#244b3b;font-size:19px;font-weight:700;animation:ph2-up .3s both}
+        .ph2-links{display:flex;gap:13px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:#365d49;font-weight:600}
+        @keyframes ph2-enter{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+        @keyframes ph2-photo{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:scale(1)}}
+        @keyframes ph2-up{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes ph2-shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+        @media(prefers-reduced-motion:reduce){.ph2,.ph2 *{animation:none!important}}
+        @media(max-width:600px){.ph2{margin:6px 0 12px}.ph2-body{padding:12px}.ph2-heading{padding:13px}}
       `}</style>
-      <article className="ph-card" key={province.id} aria-live="polite">
-        <div className="ph-art" aria-hidden="true"><span>{h[1]}</span></div>
-        <div className="ph-copy">
-          <small>CIRI KHAS · {province.name.toUpperCase()}</small>
-          <h4>{h[0]}</h4>
-          <p>{h[2]}</p>
-          <p className="ph-hint">Pelajari mufradat terkait di panel kosakata →</p>
+      <article className="ph2" key={id} aria-label={`Jelajahi ${province.name}`}>
+        <div className="ph2-hero">
+          {photo ? <img key={photo.url} src={photo.url} alt={photo.verified?`Dokumentasi ${h[0]}`:`Foto referensi artikel tentang ${h[0]}`} onError={()=>setPhotoState({id,status:"unavailable",photo:null})}/> : <div className="ph2-fallback" aria-hidden="true">{h[1]}</div>}
+          {state.status==="loading" && <div className="ph2-loading" aria-hidden="true"/>}
+          <div className="ph2-top"><span className="ph2-pill">✦ JELAJAH NUSANTARA</span><span className="ph2-pill">{photo?(photo.verified?"FOTO ASLI":"FOTO REFERENSI"):state.status==="loading"?"MEMUAT FOTO":"ILUSTRASI"}</span></div>
+          <div className="ph2-heading"><small>{province.name.toUpperCase()}</small><h4>{h[0]}</h4></div>
+        </div>
+        {photo ? <div className="ph2-credit">Foto: {photo.author||"Wikimedia Commons"} · <a href={photo.source} target="_blank" rel="noreferrer">{photo.file}</a> · <a href={photo.licenseURL} target="_blank" rel="noreferrer">{photo.license}</a> · Tampilan foto dipotong agar sesuai bingkai. {!photo.verified && "Foto referensi artikel; lokasi pemotretan belum diverifikasi."}</div> : <div className="ph2-credit" role="status">{state.status==="loading"?"Mengambil foto dan informasi lisensi…":"Foto belum tersedia. Ilustrasi hanya sebagai pengganti sementara."} <a href={gallery} target="_blank" rel="noreferrer">Lihat galeri sumber</a></div>}
+        <div className="ph2-body">
+          <span className="ph2-eyebrow">AYO BERTUALANG!</span>
+          <p>{STORIES[id]||h[2]}</p>
+          <div className="ph2-chips">{h.slice(3).map((k,i)=><span className="ph2-chip" key={k} style={{"--i":i}}>{W[k][3]} {W[k][2]}</span>)}</div>
+          <div className="ph2-quiz"><span><b>Tantangan mini:</b> Apa bahasa Arabnya {word[2].toLowerCase()}?</span>{revealed?<span className="ph2-answer" lang="ar" dir="rtl">{word[0]}</span>:<button type="button" onClick={()=>setRevealed(true)}>Lihat jawaban</button>}</div>
+          <div className="ph2-links"><a href={source} target="_blank" rel="noreferrer">Baca tentang ciri khas ↗</a><a href={gallery} target="_blank" rel="noreferrer">Galeri dokumentasi ↗</a></div>
         </div>
       </article>
     </>
