@@ -6,7 +6,7 @@ import {
 import IndonesiaMap from "./components/IndonesiaMap";
 import WordCard from "./components/WordCard";
 import Quiz from "./components/Quiz";
-import ProvinceHighlight, { getProvinceInfo } from "./components/ProvinceHighlight";
+import ProvinceHighlight, { getProvinceInfo, getProvinceArabic } from "./components/ProvinceHighlight";
 import { PROVINCES, ISLAND_GROUPS } from "./data/provinces";
 import { REGION_INFO, ALL_WORDS } from "./data/vocabulary";
 
@@ -187,7 +187,7 @@ export default function App() {
                 <div className="province-list">
                   {filteredProvinces.map(province => (
                     <button key={province.id} className={activeProvince === province.id ? "province-item selected" : "province-item"} onClick={() => selectProvince(province.id)}>
-                      <span className="province-code">{province.id}</span><span>{province.name}</span>{activeProvince === province.id && <Check size={15}/>}
+                      <span className="province-code">{province.id}</span><span style={{   flex: 1,   display: "flex",   flexDirection: "column",   gap: "4px",   textAlign: "center" }}>   <strong lang="ar" dir="rtl"     style={{fontSize: "19px", lineHeight: 1.6}}>     {getProvinceArabic(province)}   </strong>   <small lang="id"     style={{fontSize: "11px", opacity: 0.8}}>     {province.name}   </small> </span>{activeProvince === province.id && <Check size={15}/>}
                     </button>
                   ))}
                   {filteredProvinces.length === 0 && <div className="no-results">Provinsi tidak ditemukan.</div>}
