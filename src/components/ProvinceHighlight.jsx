@@ -147,6 +147,205 @@ const STORIES = {
   95:"Bayangkan pemandangan lembah yang dikelilingi pegunungan. Lembah Baliem mengajak kita mengenal bentang alam dan kehidupan masyarakat dengan penuh rasa hormat.",
   96:"Bayangkan gugusan pulau di tengah laut Raja Ampat. Di bawah permukaan air ada kehidupan laut yang mengagumkan. Mari kenali kata pulau, ikan, dan terumbu karang."
 };
+
+// Nama provinsi, judul dokumentasi, dan narasi dalam bahasa Arab.
+const ARABIC = {
+  "11": [
+    "آتشيه",
+    "مسجد بيت الرحمن الكبير",
+    "تخيّل أنك تقف في ساحة مسجد ترتفع فوقه القباب. هيا نتعرّف على أجزاء هذا المبنى باللغة العربية، ونكتشف التراث التاريخي لآتشيه."
+  ],
+  "12": [
+    "سومطرة الشمالية",
+    "بحيرة توبا",
+    "تخيّل أنك تنظر إلى المياه الواسعة من شاطئ بحيرة توبا. وفي وسط البحيرة تقع جزيرة ساموسير. هل تستطيع أن تسمّي البحيرة والجزيرة والماء باللغة العربية؟"
+  ],
+  "13": [
+    "سومطرة الغربية",
+    "بيت غادانغ",
+    "انظر إلى شكل السقف المنحني كالقرون. يدعونا بيت غادانغ إلى التعرّف على عمارة مينانغكاباو من خلال مفردات البيت والسقف والقرية."
+  ],
+  "14": [
+    "رياو",
+    "نهر سياك",
+    "هيا نتخيّل أننا نسير بالقارب في نهر سياك. تعرّفنا هذه الرحلة على مفردات النهر والقارب والماء."
+  ],
+  "15": [
+    "جامبي",
+    "جبل كيرينتشي",
+    "تخيّل أنك تصعد نحو قمة جبل كيرينتشي، وتمرّ بين الأشجار وتستمتع بالمناظر الجبلية. هيا نتعلّم كيف نسمّي الجبل والغابة."
+  ],
+  "16": [
+    "سومطرة الجنوبية",
+    "جسر أمبيرا",
+    "تخيّل أنك تعبر جسر أمبيرا وأنت تنظر إلى نهر موسي. هذا الجسر مدخل لتعلّم مفردات المدينة والنهر."
+  ],
+  "17": [
+    "بنغكولو",
+    "زهرة رافليسيا أرنولدي",
+    "كيف يكون شعورك عندما تجد زهرة عملاقة أثناء استكشاف الغابة؟ تدعونا رافليسيا إلى التعرّف على تميّز النباتات الإندونيسية ومفردات الطبيعة."
+  ],
+  "18": [
+    "لامبونغ",
+    "منتزه واي كامباس الوطني",
+    "هيا نتعرّف على فيل سومطرة في موطنه الطبيعي. تخيّل أنك تراقب الحيوانات من مسافة آمنة، وتتعلم كلمات الفيل والغابة والحيوان."
+  ],
+  "19": [
+    "جزر بانغكا بيليتونغ",
+    "شاطئ تانجونغ تينغي",
+    "تزيّن صخور الغرانيت الكبيرة ساحل بيليتونغ. تخيّل أنك تمشي على شاطئ البحر وتبحث عن ثلاثة أشياء تستطيع أن تسمّيها باللغة العربية."
+  ],
+  "21": [
+    "جزر رياو",
+    "جزيرة بنتان",
+    "تخيّل أنك تستمتع بنسيم البحر في جزيرة بنتان. من الجزيرة إلى الشاطئ، هناك أشياء وأماكن كثيرة يمكن أن تصبح مفردات جديدة."
+  ],
+  "31": [
+    "جاكرتا (العاصمة)",
+    "النصب التذكاري الوطني",
+    "هيا نستكشف أحد أشهر النصب التذكارية في جاكرتا. تخيّل أنك تتجوّل حوله وتتعلم كلمات النصب التذكاري والمدينة والمنتزه."
+  ],
+  "32": [
+    "جاوة الغربية",
+    "آلة الأنغكلونغ",
+    "هل سمعت آلة الأنغكلونغ وهي تُعزف ضمن مجموعة؟ يمكن أن يتحوّل الخيزران إلى آلة موسيقية رائعة. هيا نتعرّف على المواد والأشياء المرتبطة بها."
+  ],
+  "33": [
+    "جاوة الوسطى",
+    "معبد بوروبودور",
+    "تخيّل أنك تتأمل ترتيب الحجارة في معبد بوروبودور. هذا المبنى التاريخي بداية رحلة لتعلّم مفردات المعبد والصخر والنصب التذكاري."
+  ],
+  "34": [
+    "يوغياكارتا (المنطقة الخاصة)",
+    "قصر يوغياكارتا",
+    "هيا نتعرّف على الحياة الثقافية في قصر يوغياكارتا. تخيّل أنك تتجوّل في محيط القصر وتكتشف مفردات القصر والقماش والمدينة."
+  ],
+  "35": [
+    "جاوة الشرقية",
+    "جبل برومو",
+    "تخيّل أنك تشاهد شروق الشمس من منطقة جبل برومو. تدعونا المناظر الجبلية والبراكين إلى التعرّف على مفردات الطبيعة باللغة العربية."
+  ],
+  "36": [
+    "بانتن",
+    "ثقافة شعب بادوي",
+    "هيا نتعرّف على تقاليد شعب بادوي مع احترام عاداته. تخيّل أنك تشاهد بيئة القرية والبيوت، ثم تتعلّم أسماءها."
+  ],
+  "51": [
+    "بالي",
+    "معبد تاناه لوت",
+    "تخيّل صوت الأمواج على ساحل تاناه لوت. يدعونا هذا المعبد القائم على صخرة إلى تعلّم كلمات المعبد والبحر والصخرة."
+  ],
+  "52": [
+    "نوسا تنغارا الغربية",
+    "جبل رينجاني",
+    "تخيّل رحلة صعود جبل رينجاني ورؤية بحيرة سيغارا أناك. سترافقك ثلاث مفردات عن الطبيعة في رحلتك في لومبوك."
+  ],
+  "53": [
+    "نوسا تنغارا الشرقية",
+    "تنين كومودو",
+    "هيا نتعرّف على تنين كومودو، وهو سحلية كبيرة تعيش في بعض جزر نوسا تنغارا الشرقية. لنتعلّم كلمات السحلية والجزيرة والحيوان دون إزعاج الحيوانات."
+  ],
+  "61": [
+    "كاليمانتان الغربية",
+    "نهر كابواس",
+    "تخيّل أنك تسير بالقارب في نهر كابواس. النهر جزء من حياة السكان، وهو أيضًا مكان لتعلّم مفردات مرتبطة بالماء."
+  ],
+  "62": [
+    "كاليمانتان الوسطى",
+    "منتزه تانجونغ بوتينغ الوطني",
+    "تخيّل أنك تراقب إنسان الغاب من مكان آمن في منطقة الحماية. تدعونا هذه المغامرة إلى التعرّف على الغابة والأشجار والحيوانات."
+  ],
+  "63": [
+    "كاليمانتان الجنوبية",
+    "السوق العائم",
+    "كيف يكون شعورك عندما تتسوّق من فوق القارب؟ يعرّفنا السوق العائم على البيع والشراء في النهر وعلى مفردات قريبة من حياتنا اليومية."
+  ],
+  "64": [
+    "كاليمانتان الشرقية",
+    "جزر ديراوان",
+    "تخيّل أنك تستكشف البحر في جزر ديراوان. هيا نتعرّف على الجزيرة والسمك والشعاب المرجانية، ونتذكّر أهمية حماية النظام البيئي البحري."
+  ],
+  "65": [
+    "كاليمانتان الشمالية",
+    "غابات المانغروف في تاراكان",
+    "تخيّل أنك تتجوّل في منطقة أشجار المانغروف في تاراكان. تدعونا أشجار الساحل إلى التعرّف على الغابة والشجرة والبحر باللغة العربية."
+  ],
+  "71": [
+    "سولاويسي الشمالية",
+    "منتزه بوناكين البحري",
+    "هيا نتخيّل أننا نراقب عالم ما تحت الماء في بوناكين. الأسماك والشعاب المرجانية رفيقتنا في التعلّم، ونحن نتعرّف على أهمية حماية البحر."
+  ],
+  "72": [
+    "سولاويسي الوسطى",
+    "جزر توغيان",
+    "هيا نستكشف جزر خليج توميني في خيالنا. سمّ الجزيرة والخليج والشعاب المرجانية باللغة العربية."
+  ],
+  "73": [
+    "سولاويسي الجنوبية",
+    "سفينة فينيسي",
+    "تخيّل سفينة تبحر فوق الماء. يعرّفنا تقليد فينيسي على مهارات صناعة السفن ومفردات النقل المائي."
+  ],
+  "74": [
+    "سولاويسي الجنوبية الشرقية",
+    "جزر واكاتوبي",
+    "تخيّل أنك تشاهد الأسماك تسبح حول الشعاب المرجانية في واكاتوبي. هيا نتعرّف على الحياة البحرية من خلال الكلمات العربية."
+  ],
+  "75": [
+    "غورونتالو",
+    "القرش الحوتي في بوتوباراني",
+    "هل تعلم أن القرش الحوتي من الأسماك وليس من الحيتان؟ مياه بوتوباراني بداية لتعلّم كلمات السمك والبحر والماء."
+  ],
+  "76": [
+    "سولاويسي الغربية",
+    "قارب سانديق الشراعي",
+    "تخيّل قارب سانديق يندفع بقوة الرياح. يدعونا هذا القارب الشراعي التقليدي لشعب ماندار إلى تعلّم مفردات مرتبطة بالمياه."
+  ],
+  "81": [
+    "مالوكو",
+    "جزر باندا",
+    "تخيّل رائحة جوزة الطيب من جزر باندا. لهذا النوع من التوابل صلة بتاريخ التجارة؛ هيا نتعلّم كلمات جوزة الطيب والجزيرة والبحر."
+  ],
+  "82": [
+    "مالوكو الشمالية",
+    "القرنفل في تيرناتي",
+    "هيا نتعرّف على القرنفل، وهو من التوابل المرتبطة بتاريخ تيرناتي. من الشجرة إلى الجزيرة، هناك ثلاث مفردات جديدة نتعلّمها."
+  ],
+  "91": [
+    "بابوا",
+    "بحيرة سنتاني",
+    "تخيّل أنك ترى قاربًا في بحيرة سنتاني. تدعونا المياه الواسعة قرب جايابورا إلى تعلّم أسماء البحيرة والماء والقارب."
+  ],
+  "92": [
+    "بابوا الغربية",
+    "جبال أرفاك",
+    "تخيّل أنك تسمع أصوات الطيور بين أشجار جبال أرفاك. هيا نتعرّف على كلمات الجبل والطائر والغابة."
+  ],
+  "93": [
+    "بابوا الجنوبية",
+    "منتزه واسور الوطني",
+    "تخيّل أنك تستكشف الأراضي الرطبة في ميراوكه، وتشاهد الطيور المائية بين المستنقعات ومراعي السافانا. واسور أيضًا محطة للطيور المهاجرة من أستراليا ونيوزيلندا. هيا نتعلّم مفردات الطبيعة والحيوانات، ونتعلّم حماية موطنها الطبيعي!"
+  ],
+  "94": [
+    "بابوا الوسطى",
+    "قمة جايا",
+    "تخيّل أنك تنظر إلى قمة شاهقة في جبال سوديرمان. تدعونا هذه الرحلة الخيالية إلى تعلّم أسماء الجبل والصخر والوادي."
+  ],
+  "95": [
+    "بابوا الجبلية",
+    "وادي باليم",
+    "تخيّل منظر وادٍ تحيط به الجبال. يدعونا وادي باليم إلى التعرّف على المناظر الطبيعية وحياة السكان بكل احترام."
+  ],
+  "96": [
+    "بابوا الجنوبية الغربية",
+    "جزر راجا أمبات",
+    "تخيّل مجموعة من الجزر في بحر راجا أمبات. تحت سطح الماء حياة بحرية مدهشة. هيا نتعرّف على كلمات الجزيرة والسمك والشعاب المرجانية."
+  ]
+};
+
+export function getProvinceArabic(province) {
+  return ARABIC[String(province.id)]?.[0] || province.name;
+}
+
 const cache = new Map();
 const commons = "https://commons.wikimedia.org";
 const wikiLink = title => `https://id.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(" ", "_"))}`;
@@ -219,6 +418,7 @@ export default function ProvinceHighlight({ province }) {
   const state=photoState.id===id?photoState:{status:"loading",photo:null};
   const photo=state.photo;
   const word=W[h[3]];
+  const ar=ARABIC[id];
   const article=wikiLink(ARTICLES[id]?.[0]||h[0]);
   const source=id==="93"?"https://www.indonesia.travel/id/id/destination/maluku-papua/papua-selatan/merauke---wasur-national-park":article;
   const gallery=`${commons}/w/index.php?search=${encodeURIComponent(h[0])}&title=Special:MediaSearch&type=image`;
@@ -226,7 +426,7 @@ export default function ProvinceHighlight({ province }) {
     <>
       <style>{`
         .ph2{margin:8px 12px 14px;border:1px solid #dce7da;border-radius:18px;overflow:hidden;color:#244b3b;background:#fffefa;box-shadow:0 8px 24px #244b3b13;animation:ph2-enter .55s cubic-bezier(.2,.75,.2,1) both}
-        .ph2-hero{height:clamp(155px,21vw,245px);position:relative;overflow:hidden;background:linear-gradient(135deg,#c5dacd,#e9dfc9);isolation:isolate;display:flex;align-items:flex-end}
+        .ph2-hero{height:clamp(235px,29vw,340px);position:relative;overflow:hidden;background:linear-gradient(135deg,#c5dacd,#e9dfc9);isolation:isolate;display:flex;align-items:flex-end}
         .ph2-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ph2-photo .9s ease-out both;z-index:-2}
         .ph2-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,37,29,.93),rgba(12,37,29,.38) 47%,transparent 85%);z-index:-1;pointer-events:none}
         .ph2-hero .ph2-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:48px;color:#244b3b;z-index:-2}
@@ -235,6 +435,10 @@ export default function ProvinceHighlight({ province }) {
         .ph2-pill{background:#183b30e8;color:#fff;border:1px solid #ffffff55;font-size:10px;letter-spacing:.65px;font-weight:750;border-radius:99px;padding:6px 10px}
         .ph2-heading{padding:18px;width:100%;color:white;animation:ph2-up .6s .12s both}
         .ph2-heading small{color:#f2d7a6;font-size:10px;letter-spacing:1.6px;font-weight:800}
+        .ph2-heading .ph2-title-id{display:block;color:#fff;font-size:14px;margin-top:4px;line-height:1.4}
+        .ph2-heading .ph2-province-ar{display:block;direction:rtl;text-align:right;font-size:17px;color:#f2d7a6;letter-spacing:0}
+        .ph2-body .ph2-story-ar{font-size:22px;line-height:1.9;text-align:right;direction:rtl;color:#244b3b;letter-spacing:0;font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif}
+        .ph2-body .ph2-story-id{font-size:13px;line-height:1.7;border-top:1px solid #dce7da;padding-top:10px}
         .ph2-heading h4{margin:6px 0 0;color:white;font-size:clamp(21px,2.4vw,30px);line-height:1.12;letter-spacing:-.5px}
         .ph2-credit{padding:6px 14px;font-size:10px;line-height:1.45;color:#59665b;border-bottom:1px solid #edf0e9;overflow-wrap:anywhere}
         .ph2 a{color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -259,12 +463,14 @@ export default function ProvinceHighlight({ province }) {
           {photo ? <img key={photo.url} src={photo.url} alt={photo.verified?`Dokumentasi ${h[0]}`:`Foto referensi artikel tentang ${h[0]}`} onError={()=>setPhotoState({id,status:"unavailable",photo:null})}/> : <div className="ph2-fallback" aria-hidden="true">{h[1]}</div>}
           {state.status==="loading" && <div className="ph2-loading" aria-hidden="true"/>}
           <div className="ph2-top"><span className="ph2-pill">✦ JELAJAH NUSANTARA</span><span className="ph2-pill">{photo?(photo.verified?"FOTO ASLI":"FOTO REFERENSI"):state.status==="loading"?"MEMUAT FOTO":"ILUSTRASI"}</span></div>
-          <div className="ph2-heading"><small>{province.name.toUpperCase()}</small><h4>{h[0]}</h4></div>
+          <div className="ph2-heading"><span className="ph2-province-ar" lang="ar" dir="rtl">{getProvinceArabic(province)}</span><small>{province.name}</small><h4 lang="ar" dir="rtl" style={{textAlign:"right",letterSpacing:0}}>{ar?.[1] || h[0]}</h4><span className="ph2-title-id">{h[0]}</span></div>
         </div>
         {photo ? <div className="ph2-credit">Foto: {photo.author||"Wikimedia Commons"} · <a href={photo.source} target="_blank" rel="noreferrer">{photo.file}</a> · <a href={photo.licenseURL} target="_blank" rel="noreferrer">{photo.license}</a> · Tampilan foto dipotong agar sesuai bingkai. {!photo.verified && "Foto referensi artikel; lokasi pemotretan belum diverifikasi."}</div> : <div className="ph2-credit" role="status">{state.status==="loading"?"Mengambil foto dan informasi lisensi…":"Foto belum tersedia. Ilustrasi hanya sebagai pengganti sementara."} <a href={gallery} target="_blank" rel="noreferrer">Lihat galeri sumber</a></div>}
         <div className="ph2-body">
+          <div className="ph2-eyebrow" lang="ar" dir="rtl" style={{textAlign:"right",fontSize:17,letterSpacing:0}}>هَيَّا نَنْطَلِقُ فِي رِحْلَةٍ!</div>
           <span className="ph2-eyebrow">AYO BERTUALANG!</span>
-          <p>{STORIES[id]||h[2]}</p>
+          {ar && <p className="ph2-story-ar" lang="ar" dir="rtl">{ar[2]}</p>}
+          <p className="ph2-story-id" lang="id">{STORIES[id]||h[2]}</p>
           <div className="ph2-chips">{h.slice(3).map((k,i)=><span className="ph2-chip" key={k} style={{"--i":i}}>{W[k][3]} {W[k][2]}</span>)}</div>
           <div className="ph2-quiz"><span><b>Tantangan mini:</b> Apa bahasa Arabnya {word[2].toLowerCase()}?</span>{revealed?<span className="ph2-answer" lang="ar" dir="rtl">{word[0]}</span>:<button type="button" onClick={()=>setRevealed(true)}>Lihat jawaban</button>}</div>
           <div className="ph2-links"><a href={source} target="_blank" rel="noreferrer">Baca tentang ciri khas ↗</a><a href={gallery} target="_blank" rel="noreferrer">Galeri dokumentasi ↗</a></div>
