@@ -6,6 +6,7 @@ import {
 import IndonesiaMap from "./components/IndonesiaMap";
 import WordCard from "./components/WordCard";
 import Quiz from "./components/Quiz";
+import ProvinceHighlight, { getProvinceInfo } from "./components/ProvinceHighlight";
 import { PROVINCES, ISLAND_GROUPS } from "./data/provinces";
 import { REGION_INFO, ALL_WORDS } from "./data/vocabulary";
 
@@ -29,7 +30,7 @@ export default function App() {
   const [mobileMenu, setMobileMenu] = useState(false);
 
   const active = PROVINCES.find(p => p.id === activeProvince) || PROVINCES[0];
-  const info = REGION_INFO[active.region];
+  const info = getProvinceInfo(active, REGION_INFO[active.region]);
 
   useEffect(() => {
     if (!("speechSynthesis" in window)) {
@@ -196,7 +197,8 @@ export default function App() {
 
               <div className="map-column">
                 <div className="map-heading"><div><b>Peta Indonesia</b><small>Pilih provinsi untuk melihat materi</small></div><span className="map-hint"><span/> Peta interaktif</span></div>
-                <IndonesiaMap activeProvince={activeProvince} onSelect={selectProvince}/>
+                <ProvinceHighlight key={active.id} province={active}/>
+<IndonesiaMap activeProvince={activeProvince} onSelect={selectProvince}/>
               </div>
 
               <aside className="learning-panel">
